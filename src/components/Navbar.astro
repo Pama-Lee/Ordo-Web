@@ -68,6 +68,8 @@ const startHref = docsUrl(lang, '/guide/quick-start');
               {Object.entries(languages).map(([l, name]) => (
                 <a
                   href={l === 'zh-CN' ? '/' : `/${l}/`}
+                  data-track="lang_switch"
+                  data-track-to={l}
                   class={`block px-4 py-2 text-xs font-medium transition-colors ${l === lang ? 'text-[#D4874D] bg-[#D4874D]/8' : 'text-[#6B6560] hover:text-[#2D2A26] hover:bg-black/[0.04]'}`}
                 >
                   {name}
@@ -133,6 +135,8 @@ const startHref = docsUrl(lang, '/guide/quick-start');
               {Object.entries(languages).map(([l, name]) => (
                 <a
                   href={l === 'zh-CN' ? '/' : `/${l}/`}
+                  data-track="lang_switch"
+                  data-track-to={l}
                   class={`block px-4 py-2 text-xs font-medium transition-colors ${l === lang ? 'text-[#D4874D]' : 'text-[#6B6560] hover:text-[#2D2A26]'}`}
                 >
                   {name}

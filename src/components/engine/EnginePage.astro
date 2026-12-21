@@ -11,7 +11,7 @@ const split = (s: string) => s.split('|');
 ---
 
 <!-- Hero + live run -->
-<section class="relative">
+<section class="relative" data-area="engine_hero">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center pt-36 pb-14">
     <p class="hero-anim-1 text-[13px] font-semibold text-[#B86E35] tracking-[0.02em] mb-6">{c.hero.eyebrow}</p>
     <h1 class="hero-anim-2 font-black text-[#2D2A26] leading-[1.05] tracking-[-0.04em] mb-6"
@@ -34,7 +34,7 @@ const split = (s: string) => s.split('|');
 </section>
 
 <!-- Three points -->
-<section class="py-24 reveal">
+<section class="py-24 reveal" data-area="engine_points">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
       {c.points.map((p, i) => (
