@@ -6,7 +6,7 @@ const lang = getLangFromUrl(Astro.url);
 const c = useHome(lang).cta;
 ---
 
-<section class="py-24 border-t border-black/[0.06] reveal">
+<section class="py-24 border-t border-black/[0.06] reveal" data-area="cta">
   <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
     <h2 class="[text-wrap:balance] font-black text-[#2D2A26] tracking-[-0.03em] leading-[1.15] mb-4"
       style="font-size: clamp(1.75rem, 3.5vw, 2.4rem);">{c.title}</h2>

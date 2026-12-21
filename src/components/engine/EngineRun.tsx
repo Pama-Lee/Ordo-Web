@@ -97,6 +97,9 @@ export default function EngineRun({ copy }: { copy: RunCopy }) {
             role="tab"
             aria-selected={i === idx}
             className={`erun-tab${i === idx ? ' is-on' : ''}`}
+            data-track="demo_interact"
+            data-track-demo="engine_run"
+            data-track-sample={r.sample.key}
             onClick={() => setT(starts[i])}
           >
             {copy.samples[r.sample.key]}
