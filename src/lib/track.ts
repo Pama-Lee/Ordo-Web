@@ -5,7 +5,7 @@
  * event. On localhost PostHog is not loaded and events go to the console.
  *
  *   outbound_click  a link that leaves this site
- *                   { dest, topic, href, label, area }
+ *                   { dest, dest_topic, href, label, area }
  *   section_view    a page section stayed mid-screen for a second, once per
  *                   page load  { section }
  *   copy            text copied, by selection or a .copy-btn
@@ -16,7 +16,7 @@
  *                   lang_switch { to: 'en', area }
  *
  * `area` is where on the page it happened: a data-area value, a section id,
- * or `nav` / `footer`. `topic` is which part of the product a link is about,
+ * or `nav` / `footer`. `dest_topic` is which part of the product a link is about,
  * so interest in each can be compared.
  */
 
@@ -106,7 +106,7 @@ function onClick(event: MouseEvent): void {
   if (!/^https?:$/.test(url.protocol) || url.host === location.host) return;
   capture('outbound_click', {
     dest: destOf(url),
-    topic: topicOf(url),
+    dest_topic: topicOf(url),
     href: url.origin + url.pathname,
     label: labelOf(link),
     area: areaOf(link),
