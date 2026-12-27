@@ -5,22 +5,23 @@
   },
   "hero": {
     "eyebrow": "引擎",
-    "title": "規則在這裡執行",
-    "subtitle": "Ordo 的核心是一個用 Rust 寫的規則引擎。|給它一份 JSON，它按規則一步步走完，|返回結果，也記下每一步為什麼這樣走。",
+    "title": "跟著一筆退款跑規則",
+    "subtitle": "Ordo 用 Rust 執行規則。|傳入 JSON，查看結果和每一步的判斷。",
     "cta_primary": "快速上手",
     "cta_source": "看原始碼"
   },
   "run": {
-    "said": "客戶說",
+    "said": "範例訊息",
     "steps": "執行路徑",
     "result": "結果",
-    "caption": "退款分流規則處理四條真實訊息。Jev 的回答來自 typesafe/jev-1.13，結果和 ordo trace 一致。",
+    "caption": "規則包範例，自動退款上限為 200。Jev 判斷來自 typesafe/jev-1.13。",
     "samples": {
       "blender": "攪拌機",
       "double": "重複扣款",
       "parcel": "包裹",
       "dispute": "銀行爭議"
-    }
+    },
+    "flow": "展開 Studio 流程回放"
   },
   "points": [
     {

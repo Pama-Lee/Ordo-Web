@@ -119,6 +119,10 @@ function onCopy(): void {
   if (!text) return;
   const node = selection?.anchorNode ?? null;
   const el = node instanceof Element ? node : (node?.parentElement ?? null);
+  // A selection crossing the demo may contain a visitor's local choices.
+  for (const demo of document.querySelectorAll('.ph-no-capture')) {
+    if (selection?.containsNode(demo, true)) return;
+  }
   capture('copy', { method: 'selection', area: el ? areaOf(el) : 'page', chars: text.length, text: text.slice(0, 80) });
 }
 

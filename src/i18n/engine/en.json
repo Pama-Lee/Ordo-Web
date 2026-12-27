@@ -5,22 +5,23 @@
   },
   "hero": {
     "eyebrow": "Engine",
-    "title": "Where the rules run",
-    "subtitle": "At the core of Ordo is a rule engine written in Rust. Give it JSON and it walks through your rules step by step, then returns the result and why each step went the way it did.",
+    "title": "Follow a refund through the engine",
+    "subtitle": "Ordo runs rules in Rust. Pass in JSON to see the outcome and each decision along the way.",
     "cta_primary": "Quick start",
     "cta_source": "Source"
   },
   "run": {
-    "said": "Customer wrote",
+    "said": "Sample message",
     "steps": "Path",
     "result": "Result",
-    "caption": "The refund routing rules on four real messages. Jev answers from typesafe/jev-1.13; results match ordo trace.",
+    "caption": "Rule pack examples with an auto-refund limit of 200. Intent scores from typesafe/jev-1.13.",
     "samples": {
       "blender": "Blender",
       "double": "Double charge",
       "parcel": "Parcel",
       "dispute": "Bank dispute"
-    }
+    },
+    "flow": "Studio flow replay"
   },
   "points": [
     {
