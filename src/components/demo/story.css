@@ -1,5 +1,5 @@
 .story {
-  padding: 68px 0 0;
+  border-top: 1px solid var(--line);
   background: #edf4ff radial-gradient(#ceddf3 .85px, transparent 1px) center/20px 20px;
   border-bottom: 1px solid var(--line);
 }
@@ -9,12 +9,11 @@
   grid-template-columns: 1.13fr 1fr;
   align-items: center;
   gap: 6%;
-  padding: clamp(95px, 9vw, 125px) 0 clamp(60px, 6vw, 90px);
+  padding: clamp(82px, 7vw, 104px) 0 clamp(60px, 6vw, 90px);
 }
-.story-copy h1 { font-size: clamp(36px, 4.45vw, 58px); font-weight: 800; line-height: 1.22; letter-spacing: -.055em; }
-:lang(en) .story-copy h1 { font-weight: 700; letter-spacing: -.045em; line-height: 1.1; font-size: clamp(38px, 4.6vw, 62px); text-wrap: balance; }
-.story-copy > p { margin: 23px 0 36px; color: #354963; max-width: 24em; font-size: 18px; line-height: 1.65; text-wrap: pretty; }
-.policy { max-width: 400px; font-weight: 600; }
+.story-copy h2 { font-size: clamp(32px, 3.6vw, 46px); font-weight: 800; line-height: 1.22; letter-spacing: -.055em; }
+:lang(en) .story-copy h2 { font-weight: 700; letter-spacing: -.045em; line-height: 1.1; font-size: clamp(34px, 3.9vw, 50px); text-wrap: balance; }
+.policy { margin-top: 36px; max-width: 400px; font-weight: 600; }
 .policy-line, .ticks, .order-line, .ticket-head, .studio-head, .sources, .comparison, .verdict {
   display: flex;
   align-items: center;
@@ -51,7 +50,7 @@
   box-shadow: 0 4px 0 var(--ink), 0 14px 30px #21468c12;
 }
 .ticket-head { margin-bottom: 17px; }
-.ticket-head h2 { font-size: 22px; font-weight: 700; }
+.ticket-head h3 { font-family: inherit; font-size: 22px; font-weight: 700; }
 .ticket-head span { font-size: 13px; padding: 3px 9px; border-radius: 5px; font-weight: 600; background: #ffdf91; }
 .comparison { padding: 9px 0; color: var(--muted); background: #eef3fb; border-radius: 6px; font-weight: 600; font-size: 15px; }
 .comparison span, .verdict strong { width: 44%; text-align: center; }
@@ -90,15 +89,12 @@
   .story-wrap { gap: 4%; }
   .paper { padding-inline: 18px; }
   .verdict strong { font-size: 15px; }
-  .story-copy > p { font-size: 16px; }
 }
 @media (max-width: 800px) {
-  .story { padding-top: 60px; }
   .story-wrap { display: block; max-width: 540px; padding: 34px 0 42px; }
-  .story-copy h1 { font-size: clamp(30px, 8.7vw, 44px); }
-  :lang(en) .story-copy h1 { font-size: clamp(31px, 8.9vw, 44px); text-wrap: initial; }
-  .story-copy > p { margin: 12px 0 14px; max-width: none; font-size: 15px; line-height: 1.5; }
-  .policy { max-width: none; }
+  .story-copy h2 { font-size: clamp(30px, 8.7vw, 44px); }
+  :lang(en) .story-copy h2 { font-size: clamp(31px, 8.9vw, 44px); text-wrap: initial; }
+  .policy { margin-top: 20px; max-width: none; }
   .policy-line { font-size: 14px; }
   .policy-line b { font-size: 24px; }
   .policy input { height: 32px; }
@@ -110,7 +106,7 @@
   .ticket::before { transform: rotate(1.6deg); }
   .paper { padding: 15px 15px 10px; }
   .ticket-head { margin-bottom: 11px; }
-  .ticket-head h2 { font-size: 19px; }
+  .ticket-head h3 { font-size: 19px; }
   .ticket-row { padding: 9px 0; }
   .order-line b, .order-line select { font-size: 18px; }
   .comparison { font-size: 14px; padding: 7px 0; }

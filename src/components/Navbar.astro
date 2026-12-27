@@ -29,6 +29,7 @@ const items = [
     </a>
     <div class="wide-links">
       {items.map(([label, url]) => <a href={url}>{label}</a>)}
+      {current && current !== '/' && <a class="play" href={PLAYGROUND_URL}>{nav.play} ↗</a>}
     </div>
     <details name="nav" class="langs">
       <summary>
@@ -44,7 +45,6 @@ const items = [
       </div>
     </details>
     <a class="quick" href={docsUrl(lang, '/guide/quick-start')}>{nav.start}</a>
-    <a class="play" href={PLAYGROUND_URL}>{nav.play} ↗</a>
     <details name="nav" class="menu">
       <summary aria-label={nav.menu}>
         <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -88,8 +88,8 @@ const items = [
   summary { min-height: 44px; gap: 6px; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   a:hover, summary:hover, [aria-current] { color: var(--blue); }
-  .play { white-space: nowrap; background: var(--ink); color: white; padding: 10px 16px; border-radius: 9px; }
-  .play:hover { background: var(--blue); color: white; }
+  .quick { white-space: nowrap; background: var(--ink); color: white; padding: 10px 16px; border-radius: 9px; }
+  .quick:hover { background: var(--blue); color: white; }
   details { position: relative; }
   details div { position: absolute; top: 100%; right: 0; padding: 6px; border: 1px solid var(--line); background: white; border-radius: 10px; box-shadow: 0 10px 32px #1323411c; max-height: 76dvh; overflow-y: auto; }
   details a { display: block; min-width: 136px; white-space: nowrap; padding: 12px; }
@@ -101,10 +101,9 @@ const items = [
   }
   @media(max-width: 800px) {
     nav { height: 60px; gap: 12px; font-size: 13px; }
-    .quick { display: none; }
-    .play { padding: 9px 10px; }
+    .quick { padding: 9px 10px; }
     .wordmark { font-size: 22px; gap: 3px; }
     .wordmark img { width: 30px; }
   }
-  @media(max-width: 380px) { .play { display: none; } }
+  @media(max-width: 360px) { .quick { display: none; } }
 </style>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Open-source decision engine for business rules",
-    "description": "Ordo is an open-source decision engine. Test business rules on the same orders and see what changes before you ship."
+    "description": "Ordo is an open-source decision engine. Compare rule versions on the same inputs to see which decisions change before you ship."
   },
   "nav": {
     "product": "Refund demo",
@@ -30,10 +30,22 @@
     "feedback": "Feedback",
     "license": "License"
   },
+  "overview": {
+    "identity": "Ordo · Open-source decision engine",
+    "title": "See what changes",
+    "end": "before you ship",
+    "summary": "Compare decisions from old and new rules using the same inputs.",
+    "try": "Try Ordo online",
+    "example": "Refund demo",
+    "batch": "Same inputs",
+    "oldRule": "Current rule",
+    "newRule": "New rule",
+    "change": "Changed result",
+    "diagram": "The same inputs run through both rules. The blue column marks the one result that changed."
+  },
   "story": {
     "title": "Which refunds",
     "question": "can skip review?",
-    "intro": "Ordo is an open-source decision engine. Change a business rule and see who it affects before you ship.",
     "role": "Support lead",
     "limit": "Auto-refund limit",
     "raiseLimit": "Raise to ¥200",

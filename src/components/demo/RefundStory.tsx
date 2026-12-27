@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { docsUrl, PACKS_URL, sitePrefix, useHome } from '../../i18n/home';
 import { routeRules, runRefundRouting, TABLE_CASES, type RefundInput, type RefundResult } from './refundRouting';
 import { demoLabels, type Lang } from './labels';
+import Overview from './Overview';
 import TableStudio from './TableStudio';
 import './story.css';
 
@@ -74,11 +75,11 @@ export default function RefundStory({ lang }: { lang: Lang }) {
   }
 
   return <>
-    <section id="how" className="story">
+    <Overview lang={lang} />
+    <section id="how" className="story" aria-labelledby="refund-question">
       <div className="story-wrap">
-        <section className="story-copy" data-area="hero">
-          <h1>{c.title}<br/>{c.question}</h1>
-          <p>{c.intro}</p>
+        <div className="story-copy">
+          <h2 id="refund-question">{c.title}<br/>{c.question}</h2>
           <div className="policy ph-no-capture ph-mask">
             <div className="policy-line">
               <label htmlFor="limit">{c.role} · {c.limit}</label>
@@ -105,11 +106,11 @@ export default function RefundStory({ lang }: { lang: Lang }) {
             </div>
             {!ready && <p className="static-note">{c.unavailable}</p>}
           </div>
-        </section>
+        </div>
         <section id="impact" className="ticket ph-no-capture ph-mask">
           <img src="/images/support.svg" width="168" height="110" alt=""/>
           <div className="paper">
-            <div className="ticket-head"><h2>{c.preview}</h2><span>{c.sample}</span></div>
+            <div className="ticket-head"><h3>{c.preview}</h3><span>{c.sample}</span></div>
             <div aria-live="polite" aria-atomic="true">
               <div className="comparison"><span>{c.before} ¥100</span><span>{c.after} {money(limit)}</span></div>
               {ticketRow(first, true)}

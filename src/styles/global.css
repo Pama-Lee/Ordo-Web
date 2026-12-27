@@ -115,7 +115,10 @@
   color: var(--ink);
 }
 .home :is(h1,h2), .site-foot h3 { font-family: inherit; }
-.home section { scroll-margin-top: 68px; }
+.home { --nav-height: 69px; }
+@media (max-width: 800px) { .home { --nav-height: 61px; } }
+.home section { scroll-margin-top: var(--nav-height); }
+.home #impact { scroll-margin-top: calc(var(--nav-height) + 92px); }
 .home :is(button, select, input), .site-head summary { cursor: pointer; }
 .home a { color: var(--blue); font-weight: 600; }
 .home a:hover { text-decoration: underline; text-underline-offset: 4px; }
