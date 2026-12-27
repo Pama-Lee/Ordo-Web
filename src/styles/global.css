@@ -104,3 +104,28 @@
 /* Copy buttons with icon content show a check briefly after copying */
 .copy-btn.is-copied { color: #4A9E6B; }
 .copy-btn.is-copied::after { content: ' ✓'; }
+
+.home, .site-head, .site-foot {
+  --ink: #132341;
+  --blue: #234fdf;
+  --muted: #51617a;
+  --line: #d1ddee;
+  font-family: 'Avenir Next', 'PingFang SC', 'PingFang TC', system-ui, sans-serif;
+  background: white;
+  color: var(--ink);
+}
+.home :is(h1,h2), .site-foot h3 { font-family: inherit; }
+.home { --nav-height: 69px; }
+@media (max-width: 800px) { .home { --nav-height: 61px; } }
+.home section { scroll-margin-top: var(--nav-height); }
+.home #impact { scroll-margin-top: calc(var(--nav-height) + 92px); }
+.home :is(button, select, input), .site-head summary { cursor: pointer; }
+.home a { color: var(--blue); font-weight: 600; }
+.home a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+:focus-visible { outline: 3px solid #234fdf; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

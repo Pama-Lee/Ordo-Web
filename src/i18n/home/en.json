@@ -1,75 +1,26 @@
 {
   "meta": {
-    "title": "Turn judgments into decisions",
-    "description": "Ordo is an open-source decision engine. Refunds, credit limits, discounts and similar business decisions live in rules with tests and versions, and you can see which decisions a change moves before you make it."
+    "title": "Open-source decision engine for business rules",
+    "description": "Ordo is an open-source decision engine. Compare rule versions on the same inputs to see which decisions change before you ship."
   },
   "nav": {
-    "product": "Product",
+    "product": "Refund demo",
     "engine": "Engine",
     "studio": "Studio",
     "blog": "Blog",
     "docs": "Docs",
-    "start": "Get started"
-  },
-  "hero": {
-    "eyebrow": "Open-source decision engine",
-    "title1": "Turn judgments",
-    "title2": "into decisions",
-    "subtitle": "Models tell you what is going on. Ordo decides what to do about it, and shows who a change affects first.",
-    "cta_primary": "Get started",
-    "cta_github": "GitHub",
-    "shot_alt": "Ordo Studio running the refund-routing ruleset on four recorded refund requests, step by step"
-  },
-  "points": {
-    "title": "What Ordo does for you",
-    "items": [
-      {
-        "title": "Models judge, rules decide",
-        "desc": "Models like Jev read what a customer wrote. Whether to refund, and whether a person looks first, is written in rules anyone on the team can read."
-      },
-      {
-        "title": "See the impact first",
-        "desc": "Before you move a threshold, see which decisions change and what they change to."
-      },
-      {
-        "title": "Live without a release",
-        "desc": "Updated rules take effect right away. Your application code stays the same, with no redeploy."
-      }
-    ]
-  },
-  "impact": {
-    "eyebrow": "An example",
-    "title": "A 0.85 hard-coded in the app",
-    "p1": "A customer writes in, Jev decides it is a refund request, and anything above 0.85 is refunded automatically. That 0.85 usually sits in code nobody has looked at, and after a model update it means something else.",
-    "p2": "Once it lives in Ordo, someone proposes 0.80. Every test still passes. Ordo runs the old and new rules side by side and finds 18 cases that move from \"agent checks\" to \"refund now\". You decide before the change goes in.",
-    "ai": "You can swap the model or upgrade it. The refund threshold stays in Ordo, with tests and a version history.",
-    "panel": {
-      "label": "Auto refund threshold",
-      "from": "0.85",
-      "to": "0.80",
-      "summary": "21 of 309 cases change",
-      "rows": [
-        { "who": "Wants a refund, 0.84 sure, order of 129, delivered yesterday", "from": "Agent checks", "to": "Refund now" },
-        { "who": "Wants a refund, 0.80 sure, order of 39.90, delivered 2 days ago", "from": "Agent checks", "to": "Refund now" }
-      ],
-      "rest": "The other 288 cases stay the same"
-    }
-  },
-  "studio": {
-    "eyebrow": "Studio",
-    "title": "Rules your whole team can read",
-    "desc": "See the same rules as a flow or as a table. Business teams read the logic, run tests and request releases there. Engineers keep working in the code repository.",
-    "link": "About Studio",
-    "shot_alt": "The route step of the refund-routing ruleset as a decision table in Ordo Studio, matching one input at a time"
+    "start": "Get started",
+    "menu": "Menu",
+    "play": "Playground"
   },
   "cta": {
     "title": "Start from a ready-made example",
-    "desc": "Jev refund routing, credit approval, promo stacking and fraud scoring, already written. Copy one and change it to your own policy.",
+    "desc": "Try refund routing, credit approval, promotion stacking or payment risk rules.",
     "btn_primary": "Get started",
     "btn_packs": "Browse rule packs"
   },
   "footer": {
-    "desc": "An open-source decision engine. Rules have tests and versions, and you can see what a change affects before you make it.",
+    "desc": "Open-source decision engine",
     "product": "Product",
     "resources": "Resources",
     "packs": "Rule packs",
@@ -78,5 +29,48 @@
     "architecture": "Architecture",
     "feedback": "Feedback",
     "license": "License"
+  },
+  "overview": {
+    "identity": "Ordo · Open-source decision engine",
+    "title": "See what changes",
+    "end": "before you ship",
+    "summary": "Compare decisions from old and new rules using the same inputs.",
+    "try": "Try Ordo online",
+    "example": "Refund demo",
+    "batch": "Same inputs",
+    "oldRule": "Current rule",
+    "newRule": "New rule",
+    "change": "Changed result",
+    "diagram": "The same inputs run through both rules. The blue column marks the one result that changed."
+  },
+  "story": {
+    "title": "Which refunds",
+    "question": "can skip review?",
+    "role": "Support lead",
+    "limit": "Auto-refund limit",
+    "raiseLimit": "Raise to ¥200",
+    "lowerLimit": "Back to ¥100",
+    "reset": "Reset",
+    "preview": "Refund preview",
+    "sample": "Sample orders",
+    "order": "Order amount",
+    "yesterday": "Delivered yesterday",
+    "late": "Delivered 31 days ago",
+    "expired": "Past the 30-day return window. Review required.",
+    "above": "exceeds the limit of",
+    "within": "is within the limit of",
+    "equal": "is right at the limit and qualifies",
+    "before": "Original",
+    "after": "Proposed",
+    "review": "Manual review",
+    "auto": "Auto-refund",
+    "link": "See how it works",
+    "studio": "Which rule matches first?",
+    "desc": "Studio reads the decision table from the top. Refund history and the return window come before the amount.",
+    "view": "Table preview",
+    "docs": "Studio docs",
+    "pack": "Original rule pack (¥200 limit)",
+    "unavailable": "Static preview. Enable JavaScript and reload to try the rule.",
+    "more": "See other refund examples"
   }
 }

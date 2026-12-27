@@ -58,13 +58,13 @@ export interface RouteRule {
   then: [string, string];
 }
 
-/** `confidence` lets the Impact demo replay the table with a different threshold. */
-export function routeRules(confidence = '>= 0.85'): RouteRule[] {
+/** The story varies only the inclusive amount limit. Defaults reproduce the pack. */
+export function routeRules(limit = 200): RouteRule[] {
   return [
     { when: ['-', '-', '-', '-', '>= 3'], then: ['HUMAN_REVIEW', 'repeat_refunds'] },
     { when: ['-', '-', '-', '> 30', '-'], then: ['HUMAN_REVIEW', 'outside_window'] },
-    { when: ['refund', confidence, '<= 200', '-', '-'], then: ['AUTO_REFUND', ''] },
-    { when: ['refund', confidence, '-', '-', '-'], then: ['HUMAN_REVIEW', 'amount'] },
+    { when: ['refund', '>= 0.85', `<= ${limit}`, '-', '-'], then: ['AUTO_REFUND', ''] },
+    { when: ['refund', '>= 0.85', '-', '-', '-'], then: ['HUMAN_REVIEW', 'amount'] },
     { when: ['refund', '>= 0.6', '-', '-', '-'], then: ['LLM_DRAFT', 'medium_confidence'] },
   ];
 }

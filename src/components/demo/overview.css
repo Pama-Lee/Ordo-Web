@@ -1,0 +1,78 @@
+.overview {
+  width: min(1140px, 90%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: calc(var(--nav-height) + clamp(64px, 7vw, 104px)) 0 clamp(68px, 7vw, 104px);
+}
+.overview .identity {
+  font-weight: 650;
+  font-size: 18px;
+  color: var(--blue);
+  margin-bottom: 21px;
+}
+.overview h1 {
+  font-weight: 750;
+  font-size: clamp(39px, 4.75vw, 64px);
+  line-height: 1.19;
+  letter-spacing: -.052em;
+}
+:lang(en) .overview h1 {
+  font-size: clamp(36px, 4.3vw, 58px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.overview .summary {
+  margin-top: 25px;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.overview-actions { display: flex; gap: 15px; margin-top: 36px; }
+.overview-actions a {
+  min-height: 50px;
+  font-size: 16px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 0 22px;
+}
+.overview-actions a:hover { text-decoration: none; }
+.overview-actions .try { background: var(--blue); color: white; }
+.overview-actions .try:hover { background: #163fca; }
+.overview-actions .example { color: var(--ink); border: 1px solid #bbc9df; }
+.overview-actions .example:hover { border-color: var(--blue); color: var(--blue); }
+.comparison-map { width: 100%; color: var(--blue); }
+.comparison-map text { font-size: 19px; font-weight: 600; fill: var(--ink); }
+.comparison-map .change-label { fill: currentColor; }
+@media(max-width: 1040px) {
+  .overview-actions a { padding: 0 15px; gap: 8px; font-size: 15px; }
+  .overview-actions { gap: 10px; }
+}
+@media(max-width: 800px) {
+  .overview {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+    padding: calc(var(--nav-height) + 52px) 0 43px;
+    max-width: 540px;
+  }
+  .overview .identity { font-size: 16px; margin-bottom: 15px; }
+  .overview h1 { font-size: clamp(34px, 10.2vw, 56px); }
+  :lang(en) .overview h1 { font-size: clamp(30px, 8.7vw, 48px); }
+  .overview .summary { margin-top: 16px; }
+  .overview-actions { margin-top: 24px; }
+  .overview-actions a { padding: 0 10px; min-height: 46px; flex: 1; }
+  .comparison-map { width: min(100%, 410px); align-self: center; }
+  .comparison-map text { font-size: 21px; }
+}
+@media(max-width: 370px) {
+  .overview-actions a { font-size: 14px; padding: 0 4px; gap: 5px; }
+  .comparison-map text { font-size: 22px; }
+}

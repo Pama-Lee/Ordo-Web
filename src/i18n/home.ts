@@ -25,8 +25,11 @@ export function sitePrefix(lang: keyof typeof languages): string {
 /** Docs live at docs.ordoengine.com under /zh or /en. */
 export function docsUrl(lang: keyof typeof languages, path = ''): string {
   const docsLang = lang === 'en' ? 'en' : 'zh';
-  return `https://docs.ordoengine.com/${docsLang}${path}`;
+  const page = path ? `${path}.html` : '/';
+  return `https://docs.ordoengine.com/${docsLang}${page}`;
 }
 
 export const REPO_URL = 'https://github.com/Ordo-Engine/Ordo';
 export const PACKS_URL = `${REPO_URL}/tree/main/examples/rule-packs`;
+
+export const PLAYGROUND_URL = 'https://ordo-engine.github.io/Ordo/';

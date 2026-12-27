@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * A looping clock for the homepage demos.
+ * A looping clock for the selected Studio sample.
  *
  * - Starts at `startT`, which is also what the server renders, so hydration
  *   does not change what is on screen.
