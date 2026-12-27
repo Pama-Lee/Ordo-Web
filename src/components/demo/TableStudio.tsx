@@ -51,9 +51,10 @@ interface Props {
   input: RefundInput;
   rules: RouteRule[];
   title: string;
+  reason: string;
 }
 
-export default function TableStudio({ lang, input, rules, title }: Props) {
+export default function TableStudio({ lang, input, rules, title, reason }: Props) {
   const labels = demoLabels(lang);
   const rows = [...rules, { when: ['-', '-', '-', '-', '-'], then: ROUTE_DEFAULT }];
   const match = matchRoute(input, rules);
@@ -67,7 +68,7 @@ export default function TableStudio({ lang, input, rules, title }: Props) {
     <div className="ordo-studio ordo-decision-table has-trace" lang={lang}>
       <div className="ordo-table-toolbar">
         <strong>{title}</strong>
-        <output>{match < 0 ? labels.default : `${labels.traceMatched} #${hit + 1}`} · {out[0]}</output>
+        <output>{match < 0 ? labels.default : `${labels.traceMatched} #${hit + 1}`} · {out[0]}<span className="block font-normal text-[#354963]">{reason}</span></output>
         <span>{labels.hitPolicy} · {labels.firstMatch}</span>
       </div>
       <div className="ordo-decision-table__scroll" tabIndex={0} role="region" aria-label={title}>

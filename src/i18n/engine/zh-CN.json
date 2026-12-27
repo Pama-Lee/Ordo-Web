@@ -4,9 +4,9 @@
     "description": "Ordo 引擎用 Rust 编写。输入一份 JSON，按规则一步步执行，返回结果和完整的执行路径。可以作为服务运行，也可以嵌进程序或浏览器。"
   },
   "hero": {
-    "eyebrow": "引擎",
-    "title": "跟着一笔退款跑规则",
-    "subtitle": "Ordo 用 Rust 执行规则。|传入 JSON，查看结果和每一步的判断。",
+    "eyebrow": "引擎 · 独立示例",
+    "title": "退款怎么分流？",
+    "subtitle": "这里用规则包自带的 4 个示例，|自动退款上限固定为 200 元。",
     "cta_primary": "快速上手",
     "cta_source": "看源码"
   },
@@ -14,7 +14,7 @@
     "said": "示例消息",
     "steps": "执行路径",
     "result": "结果",
-    "caption": "规则包示例，自动退款上限为 200。Jev 判断来自 typesafe/jev-1.13。",
+    "caption": "示例中的 Jev 判断来自 typesafe/jev-1.13。",
     "samples": {
       "blender": "搅拌机",
       "double": "重复扣款",

@@ -4,9 +4,9 @@
     "description": "The Ordo engine is written in Rust. Give it JSON, it runs your rules step by step and returns the result with the full path it took. Run it as a server or embed it in a program or a browser."
   },
   "hero": {
-    "eyebrow": "Engine",
-    "title": "Follow a refund through the engine",
-    "subtitle": "Ordo runs rules in Rust. Pass in JSON to see the outcome and each decision along the way.",
+    "eyebrow": "Engine · Standalone examples",
+    "title": "How are refunds routed?",
+    "subtitle": "These four examples use the rule pack’s fixed auto-refund limit of ¥200.",
     "cta_primary": "Quick start",
     "cta_source": "Source"
   },
@@ -14,7 +14,7 @@
     "said": "Sample message",
     "steps": "Path",
     "result": "Result",
-    "caption": "Rule pack examples with an auto-refund limit of 200. Intent scores from typesafe/jev-1.13.",
+    "caption": "Intent scores from typesafe/jev-1.13.",
     "samples": {
       "blender": "Blender",
       "double": "Double charge",

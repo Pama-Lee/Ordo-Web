@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { docsUrl, PACKS_URL, sitePrefix, useHome } from '../../i18n/home';
-import { routeRules, runRefundRouting, TABLE_CASES, type RefundInput } from './refundRouting';
+import { routeRules, runRefundRouting, TABLE_CASES, type RefundInput, type RefundResult } from './refundRouting';
 import { demoLabels, type Lang } from './labels';
 import TableStudio from './TableStudio';
 import './story.css';
@@ -34,13 +34,22 @@ export default function RefundStory({ lang }: { lang: Lang }) {
   const rules = routeRules(limit);
   const selected = sample === 'blender' ? first : TABLE_CASES.find(tc => tc.key === sample)!.input;
 
+  function explain(price: string, result: RefundResult) {
+    switch (result.output.reason) {
+      case 'outside_window': return money(price) + ' · ' + c.expired;
+      case 'repeat_refunds': return labels.tableCases.repeat;
+      case 'medium_confidence': return labels.tableCases.medium;
+      case 'low_confidence': return labels.tableCases.low;
+      default: return money(price) + ' ' + (Number(price) === limit ? c.equal :
+        (result.code === 'AUTO_REFUND' ? c.within : c.above) + ' ' + money(limit));
+    }
+  }
+
   function ticketRow(input: RefundInput, editable: boolean) {
     const before = runRefundRouting(input, routeRules(original));
     const after = runRefundRouting(input, rules);
     const price = input.order.amount;
-    const reason = after.output.reason === 'outside_window' ? c.expired :
-      money(price) + ' ' + (Number(price) === limit ? c.equal :
-        (after.code === 'AUTO_REFUND' ? c.within : c.above) + ' ' + money(limit));
+    const reason = editable ? explain(price, after) : c.expired;
     const decision = (code: string) => <Decision auto={code === 'AUTO_REFUND'} label={code === 'AUTO_REFUND' ? c.auto : c.review} />;
     return <div className="ticket-row">
       <div className="order-line">
@@ -124,7 +133,9 @@ export default function RefundStory({ lang }: { lang: Lang }) {
             {tc.key === 'blender' ? money(amount) + ' · ' + c.yesterday : labels.tableCases[tc.key]}
           </button>)}
         </div>
-        <TableStudio lang={lang} input={selected} rules={rules} title={c.view + ' · ' + c.limit + ' ' + money(limit)}/>
+        <TableStudio lang={lang} input={selected} rules={rules}
+          reason={explain(selected.order.amount, runRefundRouting(selected, rules))}
+          title={c.view + ' · ' + c.limit + ' ' + money(limit)}/>
       </div>
       <div className="sources">
         <a href={PACKS_URL + '/jev-routing'}>{c.pack} ↗</a>
